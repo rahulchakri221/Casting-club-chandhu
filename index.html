@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandu Casting Club | Official Movie Casting Studio &amp; Talent Portfolio</title>
+  <meta name="description" content="Official Movie Casting Club in Malkajgiri, Hyderabad. Auditions, film &amp; web series casting, fresh talent registration, and artist management." />
+
+  <!-- Favicon using your uploaded logo -->
+  <link rel="icon" type="image/webp" href="logo.webp" />
+  <link rel="apple-touch-icon" href="logo.webp" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-midnight: #070812;
+      --bg-velvet: #100914;
+      --bg-card: rgba(18, 16, 30, 0.78);
+      --bg-card-hover: rgba(28, 22, 44, 0.92);
+      --gold: #f5b027;
+      --gold-light: #ffe08a;
+      --gold-deep: #c97f0a;
+      --crimson: #c81d25;
+      --teal-glow: #0f6e7a;
+      --text-main: #f8f7fc;
+      --text-muted: #b5b3c9;
+      --border: rgba(245, 176, 39, 0.28);
+      --whatsapp: #25D366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-midnight);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* CINEMATIC ROYAL BACKDROP */
+    .cinema-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -8%, rgba(245, 176, 39, 0.26) 0%, rgba(245, 176, 39, 0.06) 42%, transparent 72%),
+        radial-gradient(circle at 0% 25%, rgba(185, 22, 36, 0.32) 0%, transparent 52%),
+        radial-gradient(circle at 100% 65%, rgba(15, 110, 122, 0.24) 0%, transparent 55%),
+        radial-gradient(ellipse 90% 60% at 50% 105%, rgba(150, 18, 32, 0.28) 0%, transparent 65%),
+        linear-gradient(160deg, #070812 0%, #110a18 45%, #090d1a 100%);
+    }
+
+    .projector-beams {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        conic-gradient(from 155deg at 18% -10%, transparent 0deg, rgba(255, 215, 115, 0.08) 14deg, transparent 32deg),
+        conic-gradient(from 190deg at 82% -10%, transparent 0deg, rgba(245, 176, 39, 0.07) 16deg, transparent 34deg);
+      animation: beamSway 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes beamSway {
+      0% { transform: scale(1) translateX(-1%); opacity: 0.75; }
+      100% { transform: scale(1.05) translateX(1%); opacity: 1; }
+    }
+
+    h1, h2, h3, .brand-font { font-family: 'Cinzel', serif; }
+
+    /* 10-SECOND INTRO VIDEO OVERLAY */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* Center Play Button if Mobile Browser Blocks Autoplay */
+    #manual-play-box {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(20, 12, 28, 0.88), rgba(0, 0, 0, 0.96));
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 10001;
+    }
+
+    #manual-play-box img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      margin-bottom: 16px;
+      box-shadow: 0 0 30px rgba(245, 176, 39, 0.45);
+    }
+
+    .play-big-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #09090d;
+      border: none;
+      padding: 15px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(245, 176, 39, 0.45);
+      margin-top: 12px;
+    }
+
+    .intro-controls {
+      position: absolute;
+      bottom: 24px;
+      right: 20px;
+      left: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10002;
+    }
+
+    .intro-btn {
+      background: rgba(15, 14, 26, 0.88);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 8, 18, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+      box-shadow: 0 0 18px rgba(245, 176, 39, 0.35);
+    }
+
+    .brand-text span {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--gold-light);
+    }
+
+    .brand-text small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* HERO */
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(200, 29, 37, 0.32), rgba(245, 176, 39, 0.18));
+      border: 1px solid rgba(245, 176, 39, 0.45);
+      color: var(--gold-light);
+      padding: 6px 15px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.16;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 20%, var(--gold-light) 70%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      margin-bottom: 26px;
+    }
+
+    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-deep));
+      color: #09090d;
+      box-shadow: 0 10px 28px rgba(245, 176, 39, 0.35);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #2ee573, #1fb858);
+      color: #041d0d;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.3);
+    }
+
+    .thumbnail-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(245, 176, 39, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(245, 176, 39, 0.16);
+      background: var(--bg-card);
+    }
+
+    .thumbnail-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .replay-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      background: rgba(12, 11, 22, 0.95);
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--gold-light);
+    }
+
+    .replay-btn {
+      background: rgba(245, 176, 39, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* SECTIONS */
+    section { max-width: 1160px; margin: 0 auto; padding: 58px 20px; }
+
+    .section-header { text-align: center; margin-bottom: 38px; }
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .section-header p { color: var(--text-muted); max-width: 640px; margin: 0 auto; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .card-icon { font-size: 2rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.18rem; color: var(--gold-light); margin-bottom: 8px; }
+    .card p { color: var(--text-muted); font-size: 0.93rem; }
+
+    /* PORTFOLIO GALLERY */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    /* AUDITION FORM */
+    .apply-box {
+      background: linear-gradient(145deg, rgba(24, 18, 38, 0.9), rgba(14, 12, 24, 0.95));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 176, 39, 0.55);
+      border-radius: 22px;
+      padding: 34px 24px;
+      max-width: 740px;
+      margin: 0 auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.85rem; font-weight: 600; color: var(--gold-light); }
+
+    input, select, textarea {
+      background: rgba(7, 8, 18, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+
+    /* STUDIO INFO */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .info-item {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .info-item h4 { color: var(--gold-light); margin-bottom: 6px; font-size: 1.05rem; }
+    .info-item p, .info-item a { color: var(--text-muted); font-size: 0.93rem; text-decoration: none; }
+    .info-item a:hover { color: var(--gold-light); text-decoration: underline; }
+
+    .float-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--whatsapp);
+      color: #041d0d;
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.4);
+      z-index: 90;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 20px 84px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 24px; }
+      .nav-links { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cinema-backdrop"></div>
+  <div class="projector-beams"></div>
+
+  <!-- 10-SECOND OPENING VIDEO OVERLAY -->
+  <div id="intro-overlay">
+    <video id="intro-video" src="intro.mp4" autoplay muted playsinline preload="auto"></video>
+
+    <!-- Shown ONLY if phone battery saver blocks autoplay -->
+    <div id="manual-play-box">
+      <img src="logo.webp" alt="Chandu Casting Club" />
+      <h2 style="color: var(--gold-light); font-size: 1.5rem;">Chandu Casting Club</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 6px;">Tap below to watch the 10-second studio premiere intro</p>
+      <button class="play-big-btn" onclick="startWithSound()">▶ Play Studio Intro</button>
+    </div>
+
+    <div class="intro-controls">
+      <button class="intro-btn" id="unmute-btn" onclick="toggleSound()">🔊 Tap for Sound</button>
+      <button class="intro-btn" onclick="closeIntro()">Skip Intro ➔</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <img src="logo.webp" alt="Chandu Casting Club Logo" />
+        <div class="brand-text">
+          <span>Chandu Casting Club</span>
+          <small>Official Movie Casting Studio</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Casting Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#audition">Apply for Audition</a>
+        <a href="#contact">Location &amp; Hours</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME / HERO SECTION -->
+  <main id="home" class="hero">
+    <div>
+      <span class="badge">🎬 Movie &amp; Web Series Casting Agency</span>
+      <h1>Discovering Next-Gen Cinema Talent</h1>
+      <p>
+        Welcome to <strong>Chandu Casting Club</strong>—your direct gateway to Telugu &amp; Indian feature films, web series, commercial ads, and auditions. Whether you are a fresh face or an experienced actor, we connect real talent with film directors and production houses.
+      </p>
+      <div class="cta-group">
+        <a href="#audition" class="btn btn-primary">🎭 Register for Auditions</a>
+        <a href="https://wa.me/917674808090?text=Hello%20Chandu%20Casting%20Club%2C%20I%20want%20to%20apply%20for%20movie%20auditions." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp: 76748 08090</a>
+      </div>
+    </div>
+
+    <div class="thumbnail-frame">
+      <img src="thumbnail.webp" alt="Chandu Casting Club Official Banner" />
+      <div class="replay-strip">
+        <span>🎥 Official Studio Showcase</span>
+        <button class="replay-btn" onclick="replayIntro()">▶ Replay 10s Intro</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- CASTING SERVICES -->
+  <section id="services">
+    <div class="section-header">
+      <h2>What We Do</h2>
+      <p>Clear, transparent casting services for aspiring actors, models, and film production teams.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">🎬</div>
+        <h3>Feature Film Casting</h3>
+        <p>Lead roles, supporting characters, character artists, and child actors for mainstream and independent cinema.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📺</div>
+        <h3>Web Series &amp; OTT</h3>
+        <p>Casting calls and screen tests for digital streaming originals, short films, and episodic dramas.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📸</div>
+        <h3>Ad Films &amp; Talent Profiles</h3>
+        <p>Commercial brand shoots, look-tests, audition tape coordination, and verified artist portfolio management.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO GALLERY -->
+  <section id="portfolio">
+    <div class="section-header">
+      <h2>Studio &amp; Casting Portfolio</h2>
+      <p>Highlights from our casting sessions, auditions, and behind-the-scenes studio work.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="photo1.webp" alt="Chandu Casting Club Session 1" loading="lazy" /></div>
+      <div class="gallery-item"><img src="photo2.webp" alt="Chandu Casting Club Session 2" loading="lazy" /></div>
+      <div class="gallery-item"><img src="photo3.webp" alt="Chandu Casting Club Session 3" loading="lazy" /></div>
+      <div class="gallery-item"><img src="photo4.webp" alt="Chandu Casting Club Session 4" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <!-- INSTANT WHATSAPP AUDITION REGISTRATION -->
+  <section id="audition">
+    <div class="apply-box">
+      <div class="section-header" style="margin-bottom: 12px;">
+        <h2>Send Your Audition Profile</h2>
+        <p>Fill in your basic details below to send your actor profile directly to our casting desk on WhatsApp.</p>
+      </div>
+      <form class="form-grid" onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+          <label for="actorName">Full Name *</label>
+          <input type="text" id="actorName" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="actorAge">Age &amp; Gender *</label>
+          <input type="text" id="actorAge" required placeholder="e.g. 22, Male" />
+        </div>
+        <div class="form-group">
+          <label for="actorCity">Current City *</label>
+          <input type="text" id="actorCity" required placeholder="e.g. Hyderabad" />
+        </div>
+        <div class="form-group">
+          <label for="actorRole">Applying For *</label>
+          <select id="actorRole">
+            <option value="Lead / Hero / Heroine">Lead / Hero / Heroine</option>
+            <option value="Supporting / Character Artist">Supporting / Character Artist</option>
+            <option value="Comedy / Villain Role">Comedy / Villain Role</option>
+            <option value="Child Artist">Child Artist</option>
+            <option value="Ad Film / Model">Ad Film / Model</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="actorExp">Experience / Languages Known</label>
+          <textarea id="actorExp" rows="3" placeholder="Mention Telugu, Hindi, English fluency, acting training, or previous work..."></textarea>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-whatsapp" style="width: 100%;">📲 Send Profile on WhatsApp (76748 08090)</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- VERIFIED GOOGLE LOCATION & SOCIALS -->
+  <section id="contact">
+    <div class="section-header">
+      <h2>Visit &amp; Connect With Us</h2>
+      <p>Verified studio location, working hours, and official social handles.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-item">
+        <h4>📍 Studio Address</h4>
+        <p>20-427 Ekalavya Nagar, Dayanand Nagar Rd No. 4, Malkajgiri, Telangana 500047</p>
+        <p style="margin-top: 8px;">
+          <a href="https://maps.app.goo.gl/5xEizBfTDpNUAYo69" target="_blank" rel="noopener">Open in Google Maps ➔</a>
+        </p>
+      </div>
+      <div class="info-item">
+        <h4>🕒 Studio Hours</h4>
+        <p>Monday – Saturday: 9:00 AM – 5:00 PM<br />Sunday: Closed</p>
+        <p style="margin-top: 8px;">
+          <a href="https://share.google/wrVcNy9vwOSCqqMIw" target="_blank" rel="noopener">View Google Business Profile &amp; Reviews ➔</a>
+        </p>
+      </div>
+      <div class="info-item">
+        <h4>📱 Direct Contact &amp; Instagram</h4>
+        <p>WhatsApp: <a href="https://wa.me/917674808090" target="_blank" rel="noopener">+91 76748 08090</a></p>
+        <p style="margin-top: 8px;">
+          <a href="https://www.instagram.com/chandu_casting_director?knvt=bnB6aXA0cDZwbnMx" target="_blank" rel="noopener">@chandu_casting_director on Instagram ➔</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Chandu Casting Club. All Rights Reserved. | Malkajgiri, Hyderabad</p>
+  </footer>
+
+  <a href="https://wa.me/917674808090?text=Hello%20Chandu%20Casting%20Club%2C%20I%20would%20like%20to%20enquire%20about%20casting." target="_blank" rel="noopener" class="float-wa">
+    💬 Chat on WhatsApp
+  </a>
+
+  <script>
+    const overlay = document.getElementById('intro-overlay');
+    const video = document.getElementById('intro-video');
+    const unmuteBtn = document.getElementById('unmute-btn');
+    const manualBox = document.getElementById('manual-play-box');
+
+    // Attempt immediate playback and show manual play button only if browser blocks autoplay
+    window.addEventListener('DOMContentLoaded', () => {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          manualBox.style.display = 'flex';
+        });
+      }
+    });
+
+    // Close intro automatically when 10-second video ends
+    video.addEventListener('ended', closeIntro);
+
+    function startWithSound() {
+      manualBox.style.display = 'none';
+      video.muted = false;
+      unmuteBtn.textContent = '🔇 Mute Sound';
+      video.play();
+    }
+
+    function closeIntro() {
+      video.pause();
+      overlay.classList.add('hidden');
+    }
+
+    function replayIntro() {
+      manualBox.style.display = 'none';
+      overlay.classList.remove('hidden');
+      video.currentTime = 0;
+      video.muted = false;
+      unmuteBtn.textContent = '🔇 Mute Sound';
+      video.play();
+    }
+
+    function toggleSound() {
+      video.muted = !video.muted;
+      unmuteBtn.textContent = video.muted ? '🔊 Tap for Sound' : '🔇 Mute Sound';
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('actorName').value.trim();
+      const age = document.getElementById('actorAge').value.trim();
+      const city = document.getElementById('actorCity').value.trim();
+      const role = document.getElementById('actorRole').value;
+      const exp = document.getElementById('actorExp').value.trim();
+
+      const msg = `*New Audition Registration - Chandu Casting Club*%0A%0A` +
+                  `*Name:* ${encodeURIComponent(name)}%0A` +
+                  `*Age & Gender:* ${encodeURIComponent(age)}%0A` +
+                  `*City:* ${encodeURIComponent(city)}%0A` +
+                  `*Role:* ${encodeURIComponent(role)}%0A` +
+                  `*Experience/Languages:* ${encodeURIComponent(exp || 'Fresh Talent')}%0A%0A` +
+                  `_(I will attach my latest photos & audition video next)_`;
+
+      window.open(`https://wa.me/917674808090?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
