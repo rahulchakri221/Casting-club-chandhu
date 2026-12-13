@@ -6,11 +6,9 @@
   <title>Chandu Casting Club | Official Movie Casting Studio &amp; Talent Portfolio</title>
   <meta name="description" content="Official Movie Casting Club in Malkajgiri, Hyderabad. Auditions, film &amp; web series casting, fresh talent registration, and artist management." />
 
-  <!-- Favicon using your uploaded logo -->
   <link rel="icon" type="image/webp" href="logo.webp" />
   <link rel="apple-touch-icon" href="logo.webp" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,17 +16,14 @@
   <style>
     :root {
       --bg-midnight: #070812;
-      --bg-velvet: #100914;
-      --bg-card: rgba(18, 16, 30, 0.78);
-      --bg-card-hover: rgba(28, 22, 44, 0.92);
+      --bg-card: rgba(18, 16, 30, 0.82);
       --gold: #f5b027;
       --gold-light: #ffe08a;
       --gold-deep: #c97f0a;
       --crimson: #c81d25;
-      --teal-glow: #0f6e7a;
       --text-main: #f8f7fc;
       --text-muted: #b5b3c9;
-      --border: rgba(245, 176, 39, 0.28);
+      --border: rgba(245, 176, 39, 0.3);
       --whatsapp: #25D366;
     }
 
@@ -41,20 +36,18 @@
       color: var(--text-main);
       line-height: 1.65;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* CINEMATIC ROYAL BACKDROP */
     .cinema-backdrop {
       position: fixed;
       inset: 0;
       z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 80% 55% at 50% -8%, rgba(245, 176, 39, 0.26) 0%, rgba(245, 176, 39, 0.06) 42%, transparent 72%),
-        radial-gradient(circle at 0% 25%, rgba(185, 22, 36, 0.32) 0%, transparent 52%),
-        radial-gradient(circle at 100% 65%, rgba(15, 110, 122, 0.24) 0%, transparent 55%),
-        radial-gradient(ellipse 90% 60% at 50% 105%, rgba(150, 18, 32, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 55% at 50% -8%, rgba(245, 176, 39, 0.28) 0%, rgba(245, 176, 39, 0.06) 42%, transparent 72%),
+        radial-gradient(circle at 0% 25%, rgba(185, 22, 36, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 100% 65%, rgba(15, 110, 122, 0.26) 0%, transparent 55%),
+        radial-gradient(ellipse 90% 60% at 50% 105%, rgba(150, 18, 32, 0.3) 0%, transparent 65%),
         linear-gradient(160deg, #070812 0%, #110a18 45%, #090d1a 100%);
     }
 
@@ -64,19 +57,13 @@
       z-index: -1;
       pointer-events: none;
       background:
-        conic-gradient(from 155deg at 18% -10%, transparent 0deg, rgba(255, 215, 115, 0.08) 14deg, transparent 32deg),
-        conic-gradient(from 190deg at 82% -10%, transparent 0deg, rgba(245, 176, 39, 0.07) 16deg, transparent 34deg);
-      animation: beamSway 14s ease-in-out infinite alternate;
+        conic-gradient(from 155deg at 18% -10%, transparent 0deg, rgba(255, 215, 115, 0.09) 14deg, transparent 32deg),
+        conic-gradient(from 190deg at 82% -10%, transparent 0deg, rgba(245, 176, 39, 0.08) 16deg, transparent 34deg);
     }
 
-    @keyframes beamSway {
-      0% { transform: scale(1) translateX(-1%); opacity: 0.75; }
-      100% { transform: scale(1.05) translateX(1%); opacity: 1; }
-    }
+    h1, h2, h3 { font-family: 'Cinzel', serif; }
 
-    h1, h2, h3, .brand-font { font-family: 'Cinzel', serif; }
-
-    /* 10-SECOND INTRO VIDEO OVERLAY */
+    /* INTRO OVERLAY */
     #intro-overlay {
       position: fixed;
       inset: 0;
@@ -85,7 +72,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
     #intro-overlay.hidden {
@@ -101,42 +88,6 @@
       background: #000;
     }
 
-    /* Center Play Button if Mobile Browser Blocks Autoplay */
-    #manual-play-box {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, rgba(20, 12, 28, 0.88), rgba(0, 0, 0, 0.96));
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      z-index: 10001;
-    }
-
-    #manual-play-box img {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      margin-bottom: 16px;
-      box-shadow: 0 0 30px rgba(245, 176, 39, 0.45);
-    }
-
-    .play-big-btn {
-      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
-      color: #09090d;
-      border: none;
-      padding: 15px 28px;
-      border-radius: 50px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(245, 176, 39, 0.45);
-      margin-top: 12px;
-    }
-
     .intro-controls {
       position: absolute;
       bottom: 24px;
@@ -149,7 +100,7 @@
     }
 
     .intro-btn {
-      background: rgba(15, 14, 26, 0.88);
+      background: rgba(15, 14, 26, 0.9);
       color: var(--gold-light);
       border: 1px solid var(--gold);
       padding: 10px 18px;
@@ -157,7 +108,6 @@
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      backdrop-filter: blur(8px);
     }
 
     /* HEADER */
@@ -165,7 +115,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 8, 18, 0.86);
+      background: rgba(8, 8, 18, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -194,7 +144,6 @@
       object-fit: cover;
       border: 2px solid var(--gold);
       background: #fff;
-      box-shadow: 0 0 18px rgba(245, 176, 39, 0.35);
     }
 
     .brand-text span {
@@ -213,36 +162,23 @@
       letter-spacing: 1.3px;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
 
     /* HERO */
     .hero {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 36px 20px 60px;
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
-      gap: 38px;
+      gap: 36px;
       align-items: center;
     }
 
     .badge {
       display: inline-block;
-      background: linear-gradient(90deg, rgba(200, 29, 37, 0.32), rgba(245, 176, 39, 0.18));
+      background: linear-gradient(90deg, rgba(200, 29, 37, 0.35), rgba(245, 176, 39, 0.2));
       border: 1px solid rgba(245, 176, 39, 0.45);
       color: var(--gold-light);
       padding: 6px 15px;
@@ -263,12 +199,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.03rem;
-      margin-bottom: 26px;
-    }
-
+    .hero p { color: var(--text-muted); font-size: 1.03rem; margin-bottom: 26px; }
     .cta-group { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .btn {
@@ -283,10 +214,7 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform 0.2s, box-shadow 0.2s;
     }
-
-    .btn:hover { transform: translateY(-2px); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-deep));
@@ -297,24 +225,17 @@
     .btn-whatsapp {
       background: linear-gradient(135deg, #2ee573, #1fb858);
       color: #041d0d;
-      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.3);
     }
 
     .thumbnail-frame {
-      position: relative;
       border-radius: 20px;
       overflow: hidden;
       border: 2px solid rgba(245, 176, 39, 0.45);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(245, 176, 39, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
       background: var(--bg-card);
     }
 
-    .thumbnail-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-    }
+    .thumbnail-frame img { width: 100%; height: auto; display: block; object-fit: cover; }
 
     .replay-strip {
       display: flex;
@@ -338,92 +259,48 @@
       cursor: pointer;
     }
 
-    /* SECTIONS */
-    section { max-width: 1160px; margin: 0 auto; padding: 58px 20px; }
-
-    .section-header { text-align: center; margin-bottom: 38px; }
-    .section-header h2 {
-      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
-      color: var(--gold-light);
-      margin-bottom: 8px;
-    }
+    section { max-width: 1160px; margin: 0 auto; padding: 54px 20px; }
+    .section-header { text-align: center; margin-bottom: 36px; }
+    .section-header h2 { font-size: clamp(1.65rem, 3.2vw, 2.3rem); color: var(--gold-light); margin-bottom: 8px; }
     .section-header p { color: var(--text-muted); max-width: 640px; margin: 0 auto; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 22px;
-    }
-
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 22px; }
     .card {
       background: var(--bg-card);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 28px;
-      transition: transform 0.25s, border-color 0.25s;
     }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
-
     .card-icon { font-size: 2rem; margin-bottom: 12px; }
     .card h3 { font-size: 1.18rem; color: var(--gold-light); margin-bottom: 8px; }
     .card p { color: var(--text-muted); font-size: 0.93rem; }
 
-    /* PORTFOLIO GALLERY */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
     .gallery-item {
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--bg-card);
       aspect-ratio: 4 / 5;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
     }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .gallery-item:hover img { transform: scale(1.04); }
-
-    /* AUDITION FORM */
     .apply-box {
-      background: linear-gradient(145deg, rgba(24, 18, 38, 0.9), rgba(14, 12, 24, 0.95));
-      backdrop-filter: blur(14px);
+      background: linear-gradient(145deg, rgba(24, 18, 38, 0.92), rgba(14, 12, 24, 0.96));
       border: 1px solid rgba(245, 176, 39, 0.55);
       border-radius: 22px;
       padding: 34px 24px;
       max-width: 740px;
       margin: 0 auto;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 20px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group.full { grid-column: 1 / -1; }
     label { font-size: 0.85rem; font-weight: 600; color: var(--gold-light); }
 
     input, select, textarea {
-      background: rgba(7, 8, 18, 0.85);
+      background: rgba(7, 8, 18, 0.88);
       border: 1px solid var(--border);
       color: var(--text-main);
       padding: 12px 14px;
@@ -432,26 +309,15 @@
       font-size: 0.95rem;
     }
 
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-
-    /* STUDIO INFO */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .info-item {
       background: var(--bg-card);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
     }
-
     .info-item h4 { color: var(--gold-light); margin-bottom: 6px; font-size: 1.05rem; }
     .info-item p, .info-item a { color: var(--text-muted); font-size: 0.93rem; text-decoration: none; }
-    .info-item a:hover { color: var(--gold-light); text-decoration: underline; }
 
     .float-wa {
       position: fixed;
@@ -464,7 +330,6 @@
       font-weight: 800;
       font-size: 0.9rem;
       text-decoration: none;
-      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.4);
       z-index: 90;
     }
 
@@ -490,16 +355,7 @@
 
   <!-- 10-SECOND OPENING VIDEO OVERLAY -->
   <div id="intro-overlay">
-    <video id="intro-video" src="intro.mp4" autoplay muted playsinline preload="auto"></video>
-
-    <!-- Shown ONLY if phone battery saver blocks autoplay -->
-    <div id="manual-play-box">
-      <img src="logo.webp" alt="Chandu Casting Club" />
-      <h2 style="color: var(--gold-light); font-size: 1.5rem;">Chandu Casting Club</h2>
-      <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 6px;">Tap below to watch the 10-second studio premiere intro</p>
-      <button class="play-big-btn" onclick="startWithSound()">▶ Play Studio Intro</button>
-    </div>
-
+    <video id="intro-video" src="intro.mp4" autoplay muted playsinline preload="metadata"></video>
     <div class="intro-controls">
       <button class="intro-btn" id="unmute-btn" onclick="toggleSound()">🔊 Tap for Sound</button>
       <button class="intro-btn" onclick="closeIntro()">Skip Intro ➔</button>
@@ -671,35 +527,28 @@
     const overlay = document.getElementById('intro-overlay');
     const video = document.getElementById('intro-video');
     const unmuteBtn = document.getElementById('unmute-btn');
-    const manualBox = document.getElementById('manual-play-box');
 
-    // Attempt immediate playback and show manual play button only if browser blocks autoplay
-    window.addEventListener('DOMContentLoaded', () => {
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          manualBox.style.display = 'flex';
-        });
+    // Auto-close intro when video finishes or if browser cannot render video frames (black screen)
+    video.addEventListener('ended', closeIntro);
+    video.addEventListener('error', closeIntro);
+
+    video.addEventListener('loadedmetadata', () => {
+      // If videoWidth is 0, the file uses an unsupported codec (like H.265/HEVC) -> close intro automatically
+      if (video.videoWidth === 0) {
+        closeIntro();
       }
     });
 
-    // Close intro automatically when 10-second video ends
-    video.addEventListener('ended', closeIntro);
-
-    function startWithSound() {
-      manualBox.style.display = 'none';
-      video.muted = false;
-      unmuteBtn.textContent = '🔇 Mute Sound';
-      video.play();
-    }
+    // Hard maximum cap of 11.5 seconds so the site NEVER gets stuck on a black screen
+    const maxCap = setTimeout(closeIntro, 11500);
 
     function closeIntro() {
+      clearTimeout(maxCap);
       video.pause();
       overlay.classList.add('hidden');
     }
 
     function replayIntro() {
-      manualBox.style.display = 'none';
       overlay.classList.remove('hidden');
       video.currentTime = 0;
       video.muted = false;
